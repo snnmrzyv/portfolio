@@ -30,7 +30,7 @@ const navLinks=all('nav a');
 const chapters=navLinks.map(a=>get(a.hash));
 function updateActive(){
   let active=-1;
-  chapters.forEach((s,i)=>{if(s.getBoundingClientRect().top<=Math.max(120,innerHeight*.46))active=i});
+  chapters.forEach((s,i)=>{if(!s.hidden&&s.getBoundingClientRect().top<=Math.max(120,innerHeight*.46))active=i});
   if(scrollY+innerHeight>=root.scrollHeight-3)active=chapters.length-1;
   navLinks.forEach((link,i)=>{
     if(i===active)link.setAttribute('aria-current','location');

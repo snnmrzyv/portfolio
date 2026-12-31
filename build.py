@@ -48,7 +48,7 @@ def build(en):
     title=tr('Sənan Mirzəyev — Full-stack proqramçı və məhsul qurucusu','Sanan Mirzayev — Full-Stack Developer & Product Builder')
     headline=tr(["Real problemləri","həll edən rəqəmsal","məhsullar yaradıram"],["Building digital","products that solve","real problems"])
     headline=' '.join(f'<span>{t}{"<em>.</em>" if i==2 else ""}</span>' for i,t in enumerate(headline))
-    anchor=''.join(f'<a href="#{k}">{text}</a>' for k,text in nav)
+    anchor=''.join(f'<a href="#{k}">{text}</a>' for k,text in (nav[:3]+[("blog",tr("Bloq","Blog"))]+nav[3:]))
     langs=''.join(f'<a href="{link}" lang="{lg}" hreflang="{lg}" '+('aria-current="page"' if lang==lg else '')+f'>{lg.upper()}</a>' for lg,link in [('az','/'),('en','/en/')])
     social=ext(linkedin,icon('linkedin')+'LinkedIn')+ext(github,icon('github')+'GitHub')
     person={'@context':'https://schema.org','@type':'Person','name':name,'alternateName':tr("Sanan Mirzayev","Sənan Mirzəyev"),'jobTitle':'Full-Stack Developer','sameAs':[linkedin,github],'description':data['bio'],'affiliation':{'@type':'CollegeOrUniversity','name':data['uni']}}
@@ -122,7 +122,10 @@ def build(en):
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/portfolio.css">
 <script src="/app.js" defer></script>
-<script src="/portfolio.js" defer></script>
+<link rel="stylesheet" href="/extras.css">
+<script src="/base.js" defer></script>
+<script src="/shared.js" defer></script>
+<script src="/extras.js" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">{tr('Məzmuna keç','Skip to content')}</a>
@@ -168,6 +171,7 @@ def build(en):
 <div class="gallery" id="project-grid">{cards}</div>
 {sections.footer_controls(tr,icon)}
 </section>
+<section class="chapter" id="blog"><h2 class="section-title">{tr("Bloq","Blog")}</h2><div id="posts"></div></section>
 <section class="chapter split reveal" id="experience">
 {heading(tr('Təcrübə və liderlik','Experience and leadership'))}<div>{experience}</div>
 </section>
@@ -182,7 +186,7 @@ def build(en):
 <h2>{tr('Gəlin danışaq','Let’s talk')}<em>.</em></h2>
 <p>{tr('Yeni məhsul ideyanı və ya əməkdaşlıq təklifini müzakirə etmək üçün mənə yaz.','Get in touch to discuss a product idea or a collaboration.')}</p></div>
 {sections.contacts(tr,icon,ext,cv,linkedin,github)}</div>
-<footer><a class="brand" href="#top">{mark}{name}</a><span>{data["city"]}</span><a href="#top">{tr('Əvvələ qayıt','Back to top')}</a></footer>
+<div id="request"></div><footer><a class="brand" href="#top">{mark}{name}</a><span>{data["city"]}</span><a href="#top">{tr('Əvvələ qayıt','Back to top')}</a></footer>
 </div></section>
 </main>
 {dialogs}
@@ -212,5 +216,6 @@ def build(en):
     page = '\n'.join(lines) + '\n'
     (out/('en/index.html' if en else 'index.html')).write_text(page,encoding='utf-8')
 if __name__=='__main__':
+    import seed
     build(False)
     build(True)

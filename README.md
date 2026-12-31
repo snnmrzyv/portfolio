@@ -1,3 +1,5 @@
+**Cloudflare versiyası üçün əvvəlcə SETUP-AZ.md oxu. Tam funksionallıq üçün dist və functions birlikdə yayımlanır.**
+
 # Sənan Mirzəyev · Portfolio
 
 Azərbaycan və ingilis dillərində şəxsi portfolio. Səhifələr, Inter şriftləri, sənədlər, şəkillər və CV-lər bu qovluqdadır.

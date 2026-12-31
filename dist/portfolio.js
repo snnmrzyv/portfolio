@@ -15,7 +15,7 @@ const cards = all('.project').map(el => ({
 }));
 const searchBox = get('#find-project');
 const more = get('.expand');
-const initialCount = 6;
+const initialCount = Number(window.firstCount)||6;
 let filter = 'all';
 let expanded = false;
 
@@ -53,7 +53,7 @@ get('#reset-search').addEventListener('click', () => {
 more.addEventListener('click', () => {
   expanded = !expanded;
   filterProjects();
-  if (expanded) cards[initialCount].el.querySelector('button').focus({preventScroll:true});
+  if (expanded && cards[initialCount]) cards[initialCount].el.querySelector('button').focus({preventScroll:true});
   (expanded ? cards[initialCount].el : get('#projects')).scrollIntoView({block:'start'});
 });
 filterProjects();
@@ -89,7 +89,7 @@ documents.forEach(item => item.addEventListener('click', () => {
   visibleDocs = documents.filter(d => !d.hidden);
   showDocument(visibleDocs.indexOf(item));
 }));
-get('[data-diploma]').addEventListener('click', () => {
+get('[data-diploma]')?.addEventListener('click', () => {
   visibleDocs = documents;
   showDocument(documents.findIndex(doc => doc.dataset.number === '10'));
 });
@@ -111,10 +111,10 @@ function showCase(dialog) {
 }
 function syncLocation() {
   const target = document.getElementById(location.hash.slice(1));
-  const current = get('dialog[open]:not(#document-view)');
+  const current = get('dialog[open]:not(#document-view):not(.reader)');
   if (viewer.open) viewer.close();
   if (current && current !== target) current.close();
-  if (target?.matches('dialog:not(#document-view)') && target !== current) {
+  if (target?.matches('dialog:not(#document-view):not(.reader)') && target !== current) {
     get('#projects').scrollIntoView({behavior:'instant'});
     showCase(target);
   } else if (target?.classList.contains('entries')) {
@@ -127,7 +127,7 @@ all('[data-case]').forEach(b => b.addEventListener('click', () => {
   history.pushState({project:b.dataset.case}, '', '#' + b.dataset.case);
   showCase(document.getElementById(b.dataset.case));
 }));
-all('dialog:not(#document-view)').forEach(dialog => {
+all('dialog:not(#document-view):not(.reader)').forEach(dialog => {
   const close = () => {
     if (history.state?.project === dialog.id) history.back();
     else {

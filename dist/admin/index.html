@@ -1,0 +1,19 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SM · İdarəetmə</title>
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/extras.css">
+<style>
+body{padding:4vw;max-width:1360px;margin:auto;background:var(--bg2)}
+aside{display:flex;flex-direction:column;gap:4px}aside button{text-align:left;padding:10px 14px;border-radius:7px}
+aside button:hover,.active{background:#162444;color:white}
+main{display:grid;grid-template-columns:205px minmax(0,1fr);gap:2rem}
+h2,h3{letter-spacing:-.04em;margin:0 0 1rem}h2{font-size:2rem}
+.sheet{margin:0 0 14px}.sheet strong{font-size:1.12rem}
+#login{max-width:430px;margin:12vh auto}#msg{position:sticky;top:0;background:#eaf0ff;color:#17439d;z-index:5;padding:.65rem;border-radius:8px;margin-bottom:1rem}
+#msg:empty{display:none}small{display:block}.row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.row strong{margin-right:auto}
+meter{width:100%;accent-color:#215ef5}summary{cursor:pointer}a{color:#215ef5}
+@media(max-width:750px){main{display:block}aside{flex-direction:row;overflow:auto;margin-bottom:20px}aside button{white-space:nowrap}}
+</style>
+<div id="msg" role="status"></div>
+<form id="login" class="sheet"><small>SM / PORTFOLIO</small><h2>İdarəetmə</h2><label>Admin açarı<input type="password" required autocomplete="current-password"></label><button class="btn primary">Daxil ol</button></form>
+<main hidden><aside></aside><div id="work"></div></main>
+<script src="/base.js"></script><script src="/shared.js"></script><script src="/admin/admin.js"></script></html>
